@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Pieces - ChessRevi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<a href="index.html" class="home-button">
+    ← Back to Home
+</a>
+    <h1>Meet the Chess Pieces</h1>
+    <p>Click a piece to learn how it moves at the buttom.</p>
+
+    <div class="piece-container">
+
+        <div class="piece" onclick="showPiece('king')">
+            <img src="images/whiteking.png" alt="White King">
+            <h2>King</h2>
+        </div>
+
+        <div class="piece" onclick="showPiece('queen')">
+            <img src="images/whitequeen.png" alt="White Queen">
+            <h2>Queen</h2>
+        </div>
+
+        <div class="piece" onclick="showPiece('rook')">
+            <img src="images/whiterook.png" alt="White Rook">
+            <h2>Rook</h2>
+        </div>
+
+        <div class="piece" onclick="showPiece('bishop')">
+            <img src="images/whitebishop.png" alt="White Bishop">
+            <h2>Bishop</h2>
+        </div>
+
+        <div class="piece" onclick="showPiece('knight')">
+            <img src="images/whiteknight.png" alt="White Knight">
+            <h2>Knight</h2>
+        </div>
+
+        <div class="piece" onclick="showPiece('pawn')">
+            <img src="images/whitepawn.png" alt="White Pawn">
+            <h2>Pawn</h2>
+        </div>
+<!-- Black Pieces -->
+
+<div class="piece" onclick="showPiece('king')">
+    <img src="images/blackking.png" alt="Black King">
+    <h2>Black King</h2>
+</div>
+
+<div class="piece" onclick="showPiece('queen')">
+    <img src="images/blackqueen.png" alt="Black Queen">
+    <h2>Black Queen</h2>
+</div>
+
+<div class="piece" onclick="showPiece('rook')">
+    <img src="images/blackrook.png" alt="Black Rook">
+    <h2>Black Rook</h2>
+</div>
+
+<div class="piece" onclick="showPiece('bishop')">
+    <img src="images/blackbishop.png" alt="Black Bishop">
+    <h2>Black Bishop</h2>
+</div>
+
+<div class="piece" onclick="showPiece('knight')">
+    <img src="images/blackknight.png" alt="Black Knight">
+    <h2>Black Knight</h2>
+</div>
+
+<div class="piece" onclick="showPiece('pawn')">
+    <img src="images/blackpawn.png" alt="Black Pawn">
+    <h2>Black Pawn</h2>
+
+    </div>
+    </div>
+   <div id="piece-info">
+    <h2>Click a chess piece</h2>
+    <p>Information about the piece will appear here.</p>
+</div>
+ <script>
+
+function showPiece(piece) {
+    const info = document.getElementById("piece-info");
+
+    const pieces = {
+        king: {
+            name: "King",
+            movement: "Moves one square in any direction.",
+            special: "Can castle with a rook. Cannot move into check."
+        },
+        queen: {
+            name: "Queen",
+            movement: "Moves horizontally, vertically, or diagonally.",
+            special: "Cannot jump over other pieces."
+        },
+        rook: {
+            name: "Rook",
+            movement: "Moves horizontally and vertically.",
+            special: "Can participate in castling."
+        },
+        bishop: {
+            name: "Bishop",
+            movement: "Moves diagonally.",
+            special: "Stays on the same color squares."
+        },
+        knight: {
+            name: "Knight",
+            movement: "Moves in an L-shape.",
+            special: "Can jump over other pieces."
+        },
+        pawn: {
+            name: "Pawn",
+            movement: "Moves forward one square, or two from its starting position.",
+            special: "Captures diagonally and can promote."
+        }
+    };
+
+    const selected = pieces[piece];
+
+    info.innerHTML = "<h2>" + selected.name + "</h2>" +
+        "<p>How it moves: " + selected.movement + "</p>" +
+        "<p>Special rules: " + selected.special + "</p>";
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Game Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<script>
+    const gameFile = document.getElementById("gameFile");
+    const uploadBtn = document.getElementById("uploadBtn");
+    const result = document.getElementById("result");
+
+    uploadBtn.addEventListener("click", function() {
+
+        const file = gameFile.files[0];
+
+        if (!file) {
+            result.innerHTML = "Please select a JSON file first.";
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function(event) {
+
+            try {
+                const gameData = JSON.parse(event.target.result);
+
+               sessionStorage.setItem("chessGame",JSON.stringify(gameData));
+
+               window.location.href="review.html";
+
+            } catch (error) {
+                result.innerHTML = "Invalid JSON file!";
+            }
+
+        };
+
+        reader.readAsText(file);
+
+    });
+</script>
+    <header>
+        <h1>Chess Review</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="review.html">Reviews</a>
+            <a href="analysis.html">Analysis</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Analyze Your Chess Game</h2>
+        <p>Upload your Chess.com game file to get started.</p>
+
+        <input type="file" id="gameFile" accept=".json,application/json">
+
+        <button id="uploadBtn">Upload Game</button>
+
+        <div id="result"></div>
+    </main>
+
+</body>
+</html>

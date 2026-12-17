@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ChessRevi - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="review.html">Review</a>
+        <a href="openings.html">Openings</a>
+        <a href="chesspieces.html">Chess Pieces</a>
+        <a href="analysis.html">Analysis</a>
+    </nav>
+
+    <header class="hero">
+        <h1>WELCOME TO CHESSREVI</h1>
+
+        <p>Review Your Games. Learn From Mistakes. Become Better.</p>
+
+        <a href="review.html" class="btn">Review Your Game</a>
+    </header>
+<section class="upload-section">
+    <h2>Upload Your Chess Game</h2>
+
+    <p>Upload a PGN file exported from Chess.com.</p>
+
+    <input type="file" id="pgnFile" accept=".pgn">
+
+    <button onclick="uploadPGN()">Upload Game</button>
+</section>
+<hr>
+    <section class="features">
+
+        <div class="card">
+            <h2>♟ Game Review</h2>
+            <p>Analyse your chess games and discover your mistakes.</p>
+            <a href="review.html">Explore</a>
+        </div>
+
+        <div class="card">
+            <h2>♞ Chess Openings</h2>
+            <p>Learn popular openings and improve your strategy.</p>
+            <a href="openings.html">Explore</a>
+        </div>
+
+        <div class="card">
+            <h2>♛ Chess Pieces</h2>
+            <p>Learn how every chess piece moves and captures.</p>
+            <a href="chesspieces.html">Explore</a>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 ChessRevi. Learn Chess. Play Better.</p>
+    </footer>
+<script scr="chess.js"></script>
+</body>
+</html>
